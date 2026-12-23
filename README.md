@@ -1,32 +1,22 @@
-EZFNAimTrainer
+# EZFNAimTrainer
 
-An iOS-based aim training project for EZFN (Fortnite).
+A small, standalone **offline aim-practice game** for iPhone and other browsers.
 
-Project Information
+## Run it on iPhone
 
-* Project: EZFNAimTrainer
-* Platform: iOS
-* Target device: iPhone 13
-* iOS version: iOS 26
-* JIT: Supported environment
-* Repository: sleepy124/EZFNAimTrainer
+1. Open the repository's `index.html` file and use GitHub Pages to publish the site.
+2. Open the published page in Safari.
+3. Tap **Share → Add to Home Screen** if you want an app-like shortcut.
 
-Features
+## Features
 
-* Aim training functionality
-* Configurable aim settings
-* Adjustable sensitivity
-* Performance optimization for iOS
-* Modular and maintainable source code
+- 30-second target practice rounds
+- Hit, attempt, and accuracy counters
+- Responsive touch controls for iPhone
+- Runs locally in the browser; no Fortnite connection or game interaction
 
-Development
+## Project structure
 
-This project is being developed and built using GitHub Actions.
+- `index.html` — complete standalone trainer (HTML, CSS, and JavaScript)
 
-Build
-
-Build instructions and dependencies will be added as development progresses.
-
-Disclaimer
-
-This project is intended for educational and development purposes.
+This project is an independent practice tool. It does not inject code into, modify, automate, or interact with Fortnite or any other game.
