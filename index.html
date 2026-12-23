@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d18">
+<title>EZFN Aim Trainer</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#090d18;color:#f5f7ff;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,760px);padding:22px 16px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:25px;margin:4px 0 0;text-align:center}.sub{color:#aab3c8;text-align:center;margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#151d30;border:1px solid #293550;border-radius:13px;padding:12px 6px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:#aab3c8}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}button{border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;background:#6685ff;color:white}button.secondary{background:#27334d;color:#eef2ff}
+#arena{position:relative;min-height:420px;height:55vh;max-height:620px;background:radial-gradient(ellipse at center,#18233a,#0d1424 70%);border:1px solid #293550;border-radius:18px;overflow:hidden;touch-action:manipulation}
+#target{position:absolute;width:58px;height:58px;border-radius:50%;border:5px solid white;background:#ff435d;box-shadow:0 0 0 5px #ff435d44;display:none;touch-action:manipulation}
+#message{text-align:center;color:#aab3c8;font-size:14px;min-height:20px}
+footer{text-align:center;color:#77839d;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>EZFN Aim Trainer</h1>
+<p class="sub">Offline target practice · runs in your browser</p>
+<section class="stats" aria-live="polite">
+<div class="stat"><b id="hits">0</b><span>Hits</span></div>
+<div class="stat"><b id="shots">0</b><span>Attempts</span></div>
+<div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div>
+</section>
+<div class="controls"><button id="start">Start 30-second round</button><button class="secondary" id="reset">Reset</button></div>
+<div id="arena" aria-label="Aim training area"><button id="target" aria-label="Target"></button></div>
+<div id="message">Press Start, then tap the red target as quickly and accurately as you can.</div>
+<footer>Independent practice tool. It does not connect to or interact with Fortnite.</footer>
+</main>
+<script>
+(() => {
+ const arena=document.getElementById('arena'), target=document.getElementById('target');
+ const hitsEl=document.getElementById('hits'), shotsEl=document.getElementById('shots'), accEl=document.getElementById('accuracy'), msg=document.getElementById('message'), start=document.getElementById('start');
+ let hits=0,shots=0,active=false,remaining=30,timer=null;
+ function update(){hitsEl.textContent=hits;shotsEl.textContent=shots;accEl.textContent=(shots?Math.round(hits/shots*100):0)+'%';}
+ function move(){const maxX=Math.max(0,arena.clientWidth-target.offsetWidth),maxY=Math.max(0,arena.clientHeight-target.offsetHeight);target.style.left=Math.round(Math.random()*maxX)+'px';target.style.top=Math.round(Math.random()*maxY)+'px';}
+ function stop(){active=false;clearInterval(timer);timer=null;target.style.display='none';start.disabled=false;start.textContent='Start another round';msg.textContent='Round complete — '+hits+' hits from '+shots+' attempts ('+(shots?Math.round(hits/shots*100):0)+'% accuracy).';}
+ target.addEventListener('click',e=>{e.stopPropagation();if(!active)return;hits++;shots++;update();move();});
+ arena.addEventListener('click',e=>{if(!active||e.target===target)return;shots++;update();msg.textContent='Miss — keep going!';});
+ start.addEventListener('click',()=>{if(active)return;hits=0;shots=0;remaining=30;active=true;update();start.disabled=true;target.style.display='block';move();msg.textContent='30 seconds — go!';start.textContent='Round in progress';timer=setInterval(()=>{remaining--;if(remaining<=0)stop();else msg.textContent='Time left: '+remaining+'s';},1000);});
+ document.getElementById('reset').addEventListener('click',()=>{if(active)stop();hits=0;shots=0;update();start.textContent='Start 30-second round';msg.textContent='Press Start, then tap the red target as quickly and accurately as you can.';});
+ window.addEventListener('resize',()=>{if(active)move();});
+})();
+</script>
+</body>
+</html>
